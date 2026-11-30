@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Coach Notes App Wireframe</title>
+<style>
+  :root {
+    --paper: #f4f2ec;
+    --ink: #2a2a2a;
+    --line: #9a978e;
+    --muted: #7a776f;
+    --fill: #e6e3da;
+    --accent: #3d6fd9;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background: var(--paper);
+    background-image: radial-gradient(#d8d4c8 1px, transparent 1px);
+    background-size: 18px 18px;
+    font-family: "SF Mono", ui-monospace, Menlo, monospace;
+    color: var(--ink);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 48px 20px 80px;
+  }
+  .label-top {
+    font-size: 11px;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 14px;
+  }
+  .frame {
+    width: 100%;
+    max-width: 420px;
+    background: #fff;
+    border: 2px solid var(--ink);
+    border-radius: 28px;
+    padding: 22px 22px 28px;
+    box-shadow: 6px 6px 0 var(--ink);
+  }
+  .bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1.5px dashed var(--line);
+    padding-bottom: 14px;
+    margin-bottom: 22px;
+  }
+  .bar h1 {
+    font-size: 17px;
+    margin: 0;
+    font-weight: 700;
+  }
+  .icon { width: 22px; height: 22px; border: 1.5px solid var(--line); border-radius: 6px; }
+  .field { margin-bottom: 22px; position: relative; }
+  .field label {
+    display: block;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: .1em;
+    color: var(--muted);
+    margin-bottom: 7px;
+  }
+  .tag {
+    position: absolute;
+    right: 0; top: -2px;
+    font-size: 10px;
+    background: var(--fill);
+    padding: 2px 7px;
+    border-radius: 4px;
+    color: var(--muted);
+  }
+  input, textarea {
+    width: 100%;
+    font: inherit;
+    font-size: 14px;
+    color: var(--ink);
+    background: #fff;
+    border: 1.5px solid var(--line);
+    border-radius: 10px;
+    padding: 12px 14px;
+    outline: none;
+  }
+  input:focus, textarea:focus { border-color: var(--accent); border-style: solid; }
+  input::placeholder, textarea::placeholder { color: #b3b0a7; }
+  textarea {
+    min-height: 260px;
+    resize: vertical;
+    line-height: 1.6;
+    background-image: repeating-linear-gradient(transparent 0 21.4px, #eeebe3 21.4px 22.4px);
+    background-position: 0 12px;
+  }
+  .count { font-size: 10px; color: var(--muted); text-align: right; margin-top: 5px; }
+  .btn {
+    width: 100%;
+    padding: 13px;
+    border: 2px solid var(--ink);
+    border-radius: 10px;
+    background: var(--fill);
+    font: inherit;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .note {
+    max-width: 420px;
+    font-size: 11px;
+    color: var(--muted);
+    margin-top: 22px;
+    line-height: 1.6;
+    text-align: center;
+  }
+  @media print {
+    body { background-image: none; padding: 20px; }
+    .frame { box-shadow: none; }
+  }
+</style>
+</head>
+<body>
+  <div class="label-top">Wireframe · Coach Notes App</div>
+
+  <div class="frame">
+    <div class="bar">
+      <div class="icon"></div>
+      <h1>Coach Notes</h1>
+      <div class="icon"></div>
+    </div>
+
+    <div class="field">
+      <span class="tag">1 · Date selector</span>
+      <label for="date">Date</label>
+      <input type="date" id="date">
+    </div>
+
+    <div class="field">
+      <span class="tag">2 · Short text</span>
+      <label for="title">Title</label>
+      <input type="text" id="title" maxlength="60" placeholder="e.g. Weekly check-in with Sam">
+    </div>
+
+    <div class="field">
+      <span class="tag">3 · Long text</span>
+      <label for="notes">Notes</label>
+      <textarea id="notes" placeholder="Write your session notes here…"></textarea>
+      <div class="count"><span id="wc">0</span> words</div>
+    </div>
+
+    <button class="btn" type="button">Save note</button>
+  </div>
+
+  <p class="note">Low-fidelity wireframe. Fields are interactive for feel; nothing is saved.</p>
+
+<script>
+  document.getElementById('date').valueAsDate = new Date();
+  const n = document.getElementById('notes'), wc = document.getElementById('wc');
+
+  const CORPUS = `We're no strangers to love
+You know the rules and so do I
+A full commitment's what I'm thinking of
+You wouldn't get this from any other guy
+I just wanna tell you how I'm feeling
+Gotta make you understand
+Never gonna give you up
+Never gonna let you down
+Never gonna run around and desert you
+Never gonna make you cry
+Never gonna say goodbye
+Never gonna tell a lie and hurt you
+We've known each other for so long
+Your heart's been aching, but you're too shy to say it
+Inside, we both know what's been going on
+We know the game, and we're gonna play it
+And if you ask me how I'm feeling
+Don't tell me you're too blind to see
+Never gonna give you up
+Never gonna let you down
+Never gonna run around and desert you
+Never gonna make you cry
+Never gonna say goodbye
+Never gonna tell a lie and hurt you
+Never gonna give you up
+Never gonna let you down
+Never gonna run around and desert you
+Never gonna make you cry
+Never gonna say goodbye
+Never gonna tell a lie and hurt you
+Ooh (Give you up)
+Ooh-ooh (Give you up)
+Ooh (Never gonna give, never gonna give)
+Give you up
+Ooh-ooh (Never gonna give, never gonna give)
+Give you up
+We've known each other for so long
+Your heart's been aching, but you're too shy to say it
+Inside, we both know what's been going on
+We know the game, and we're gonna play it
+I just wanna tell you how I'm feeling
+Gotta make you understand
+Never gonna give you up
+Never gonna let you down
+Never gonna run around and desert you
+Never gonna make you cry
+Never gonna say goodbye
+Never gonna tell a lie and hurt you
+Never gonna give you up
+Never gonna let you down
+Never gonna run around and desert you
+Never gonna make you cry
+Never gonna say goodbye
+Never gonna tell a lie and hurt you
+Never gonna give you up
+Never gonna let you down
+Never gonna run around and desert you
+Never gonna make you cry
+Never gonna say goodbye
+Never gonna tell a lie and hurt you
+Never gonna give you up
+Never gonna let you down
+Never gonna run around and desert you
+Never gonna make you cry
+Never gonna say goodbye
+Never gonna tell a lie and hurt you
+
+`;
+
+  // Number of corpus characters currently shown; loops when the song runs out.
+  let count = 0;
+  const textFor = len => {
+    let out = '';
+    for (let i = 0; i < len; i++) out += CORPUS[i % CORPUS.length];
+    return out;
+  };
+  const render = () => {
+    n.value = textFor(count);
+    n.selectionStart = n.selectionEnd = n.value.length;
+    n.scrollTop = n.scrollHeight;
+    const t = n.value.trim();
+    wc.textContent = t ? t.split(/\s+/).length : 0;
+  };
+
+  n.addEventListener('beforeinput', e => {
+    const type = e.inputType;
+    if (type.startsWith('insert')) {
+      // Every typed, pasted, or Enter keystroke advances through the song
+      const added = type === 'insertLineBreak' || type === 'insertParagraph'
+        ? 1
+        : Math.max(1, (e.data || (e.dataTransfer && e.dataTransfer.getData('text')) || ' ').length);
+      count += added;
+    } else if (type.startsWith('delete')) {
+      // Select-all + delete clears the box; anything else removes one character
+      const all = n.selectionStart === 0 && n.selectionEnd === n.value.length && n.value.length > 0;
+      count = all ? 0 : Math.max(0, count - 1);
+    }
+    e.preventDefault();
+    render();
+  });
+
+  // Keep the cursor pinned to the end so edits always follow the song
+  ['click', 'focus'].forEach(ev =>
+    n.addEventListener(ev, () => { n.selectionStart = n.selectionEnd = n.value.length; })
+  );
+</script>
+</body>
+</html>
